@@ -144,7 +144,7 @@ body,body *{font-family:Arial,Helvetica,sans-serif!important}
 <div class="voice-suggestions"><button class="voice-chip" data-q="What are your opening timings?">Opening hours</button><button class="voice-chip" data-q="Where are you located?">Location</button><button class="voice-chip" data-q="Do you take table reservations?">Reservation</button><button class="voice-chip" data-q="Tell me about your menu">Menu</button></div>
 <p class="note" id="alkaHelp">Natural Alka voice uses Sarvam AI. Microphone input still requires browser speech recognition and permission.</p>
 </div>
-<aside class="voice-info"><h3>What this demo does</h3><ul><li>Listens to your question through your browser microphone.</li><li>Responds to sample restaurant FAQs.</li><li>Speaks replies using Sarvam neural text-to-speech when deployed on Vercel.</li><li>Supports Hindi/English-style questions.</li></ul><h3 style="margin-top:22px">Important limitations</h3><ul><li>Answers are still sample FAQ rules, not a full live AI model.</li><li>It does not answer calls to your phone number.</li><li>It is not connected to POS, WhatsApp or real table availability.</li><li>It does not store or confirm customer bookings.</li></ul><div class="voice-warning"><b>Demo information:</b> Timings and address shown in sample replies must be verified before customer use. Alka never confirms a table without staff checking availability.</div></aside>
+<aside class="voice-info"><h3>What this demo does</h3><ul><li>Listens to your question through your browser microphone.</li><li>Understands open-ended questions using Sarvam conversational AI.</li><li>Speaks replies using Sarvam neural text-to-speech when deployed on Vercel.</li><li>Supports Hindi/English-style questions.</li></ul><h3 style="margin-top:22px">Important limitations</h3><ul><li>Uses Sarvam conversational AI for open-ended replies; restaurant-specific facts remain limited to verified information in its instructions.</li><li>It does not answer calls to your phone number.</li><li>It is not connected to POS, WhatsApp or real table availability.</li><li>It does not store or confirm customer bookings.</li></ul><div class="voice-warning"><b>Demo information:</b> Timings and address shown in sample replies must be verified before customer use. Alka never confirms a table without staff checking availability.</div></aside>
 </div></div></section>
 
 <section class="section" id="products"><div class="wrap"><div class="section-head"><div class="kicker">Our products</div><h2>One AI partner. Three ways to grow.</h2><p>Practical AI services designed around the everyday needs of restaurants, cafés and food businesses.</p></div>
@@ -176,12 +176,13 @@ document.getElementById('year').textContent=new Date().getFullYear();
 document.getElementById('demoForm').addEventListener('submit',function(e){e.preventDefault();const f=new FormData(this);const lines=['NEXORA AI — Demo Request','Name: '+f.get('name'),'Business: '+f.get('business'),'Phone: '+f.get('phone'),'City: '+(f.get('city')||'Not provided'),'Interested in: '+f.get('interest'),'Message: '+(f.get('message')||'Not provided')].join('\\n');const status=document.getElementById('formStatus');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lines).then(()=>{status.textContent='Demo request copied. You can now paste it into WhatsApp or email after official contact details are shared.'}).catch(()=>{status.textContent=lines})}else{status.textContent=lines}});
 document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
 
-// Alka browser voice demo. Speech recognition works on supported HTTPS origins.
+// NEXORA Alka: full conversational AI + Sarvam neural voice.
 (function(){
  const $=id=>document.getElementById(id), chat=$('alkaChat');
  if(!chat)return;
+ const history=[];
+ let activeAudio=null, busy=false;
  function add(who,msg,cls=''){const p=document.createElement('p');p.className='voice-line '+cls;const b=document.createElement('b');b.textContent=who+': ';p.append(b,document.createTextNode(msg));chat.append(p);chat.scrollTop=chat.scrollHeight}
- let activeAudio=null;
  async function speak(msg){
   try{
    if(activeAudio){activeAudio.pause();activeAudio=null;}
@@ -191,35 +192,36 @@ document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',(
    if(!response.ok){let detail='Voice service error';try{const j=await response.json();detail=j.error||detail}catch(e){}throw new Error(detail)}
    const blob=await response.blob();const url=URL.createObjectURL(blob);activeAudio=new Audio(url);
    activeAudio.onended=()=>{URL.revokeObjectURL(url);activeAudio=null;$('alkaStatus').textContent='● Ready'};
-   activeAudio.onerror=()=>{$('alkaStatus').textContent='● Audio playback error'};
+   activeAudio.onerror=()=>{$('alkaStatus').textContent='● Audio playback error';URL.revokeObjectURL(url);activeAudio=null};
    await activeAudio.play();
-  }catch(err){$('alkaStatus').textContent='● Voice unavailable';$('alkaHelp').textContent=err.message+' — Check Vercel deployment and SARVAM_API_KEY environment variable.';}
+  }catch(err){$('alkaStatus').textContent='● Voice unavailable';$('alkaHelp').textContent=err.message+' — Check Sarvam voice service and Vercel environment variable.';}
  }
- function answer(q){
-  const s=q.toLowerCase();let a;
-  if(/timing|time|open|close|kab|समय|कितने बजे/.test(s))a='Khao Gali ka sample timing 6 PM se 12 midnight hai. Aane se pehle restaurant se timing confirm kar lijiye.';
-  else if(/where|location|address|कहाँ|पता|sector|gurugram/.test(s))a='Khao Gali, Shop G-24, Adani Miracle Mile, Sector 60, Gurugram mein hai.';
-  else if(/reserv|table|booking|seat|बुक|टेबल/.test(s))a='Main aapki table request note karne mein madad kar sakti hoon, lekin booking confirm nahi kar sakti. Apna naam, date, time aur guests ki sankhya batayein. Staff availability verify karega.';
-  else if(/menu|food|dish|veg|non.?veg|खाना/.test(s))a='Khao Gali mein veg aur non-veg options hain. Mere paas verified live menu aur prices nahi hain, isliye exact dish ya price ke liye staff se confirm karein.';
-  else if(/hello|hi|namaste|नमस्ते/.test(s))a='Namaste! Khao Gali mein aapka swagat hai. Main Alka hoon. Aap kis baare mein jaanna chahenge?';
-  else if(/human|staff|person|manager|complaint|शिकायत|बात करनी/.test(s))a='Bilkul. Is browser demo mein main call transfer nahi kar sakti. Kripya restaurant staff ya manager se seedha baat karein.';
-  else a='Maaf kijiye, mujhe is sawal ka verified jawab nahi mila. Main galat information nahi dena chahti. Kripya restaurant staff se confirm karein.';
-  add('Alka',a);speak(a);
+ async function answer(q){
+  if(busy)return;busy=true;$('alkaSend').disabled=true;$('alkaStatus').textContent='● Alka is thinking…';
+  history.push({role:'user',content:q});
+  try{
+   const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-12)})});
+   const data=await response.json();
+   if(!response.ok)throw new Error(data.error||'AI reply service is unavailable.');
+   const a=(data.reply||'Maaf kijiye, abhi jawab nahi mil paaya.').trim();
+   history.push({role:'assistant',content:a});
+   add('Alka',a);await speak(a);
+  }catch(err){history.pop();add('Alka','Maaf kijiye, abhi AI se connection nahi ho pa raha. Kripya thodi der baad dobara try karein.');$('alkaStatus').textContent='● AI unavailable';$('alkaHelp').textContent=err.message+' — Check SARVAM_API_KEY in Vercel and redeploy.';}
+  finally{busy=false;$('alkaSend').disabled=false;}
  }
- function send(value){const q=(value||$('alkaText').value).trim();if(!q)return;add('You',q,'user');$('alkaText').value='';answer(q)}
+ function send(value){const q=(value||$('alkaText').value).trim();if(!q||busy)return;add('You',q,'user');$('alkaText').value='';answer(q)}
  $('alkaSend').addEventListener('click',()=>send());$('alkaText').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
  document.querySelectorAll('.voice-chip').forEach(b=>b.addEventListener('click',()=>send(b.dataset.q)));
- $('alkaClear').addEventListener('click',()=>{chat.innerHTML='';add('Alka','Namaste! Khao Gali mein aapka swagat hai. Main Alka, virtual receptionist hoon. Aap menu, timing, location ya table request ke baare mein pooch sakte hain.')});
+ $('alkaClear').addEventListener('click',()=>{history.length=0;chat.innerHTML='';add('Alka','Namaste! Main Alka, NEXORA AI ki virtual receptionist hoon. Aap mujhse Hindi, English ya Hinglish mein baat kar sakte hain.');if(activeAudio){activeAudio.pause();activeAudio=null;}$('alkaStatus').textContent='● Ready'});
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
  if(SR){rec=new SR();rec.lang='hi-IN';rec.continuous=false;rec.interimResults=false;
   rec.onstart=()=>{$('alkaStatus').textContent='● Listening…';$('alkaMic').textContent='Listening…'};
-  rec.onend=()=>{$('alkaStatus').textContent='● Ready';$('alkaMic').textContent='🎙 Start speaking'};
+  rec.onend=()=>{if(!busy)$('alkaStatus').textContent='● Ready';$('alkaMic').textContent='🎙 Start speaking'};
   rec.onerror=e=>{$('alkaStatus').textContent='● '+(e.error==='not-allowed'?'Mic blocked':'Try again');$('alkaMic').textContent='🎙 Start speaking';$('alkaHelp').textContent='Microphone permission allow karein. Chrome site settings mein Microphone ko Allow karein.'};
   rec.onresult=e=>send(e.results[0][0].transcript);
   $('alkaMic').addEventListener('click',()=>{try{rec.start()}catch(e){$('alkaStatus').textContent='● Please try again'}});
  }else{$('alkaMic').disabled=true;$('alkaMic').textContent='Voice not supported';$('alkaHelp').textContent='Is browser mein speech recognition available nahi hai. Text box se Alka ko test karein.'}
- $('alkaStop').addEventListener('click',()=>{if(rec)rec.stop();if(activeAudio){activeAudio.pause();activeAudio=null;}if('speechSynthesis'in window)window.speechSynthesis.cancel();$('alkaStatus').textContent='● Ready'});
+ $('alkaStop').addEventListener('click',()=>{if(rec)rec.stop();if(activeAudio){activeAudio.pause();activeAudio=null;}$('alkaStatus').textContent='● Ready'});
 })();
-
 </script>
 </body></html>
