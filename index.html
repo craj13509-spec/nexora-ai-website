@@ -139,12 +139,12 @@ body,body *{font-family:Arial,Helvetica,sans-serif!important}
 <div class="voice-panel">
 <div class="voice-head"><div class="voice-avatar">A</div><div><h3>Alka</h3><small>Virtual receptionist · Khao Gali demo</small></div><div class="voice-status" id="alkaStatus">● Ready</div></div>
 <div class="voice-chat" id="alkaChat" aria-live="polite"><p class="voice-line"><b>Alka:</b> Namaste! Khao Gali mein aapka swagat hai. Main Alka, virtual receptionist hoon. Aap menu, timing, location ya table request ke baare mein pooch sakte hain.</p></div>
-<div class="voice-controls"><button class="btn" id="alkaMic" type="button">🎙 Start speaking</button><button class="btn outline" id="alkaStop" type="button">Stop</button><button class="btn outline" id="alkaClear" type="button">Clear chat</button></div>
+<div class="voice-controls"><button class="btn" id="alkaMic" type="button">🎙 Start speaking</button><button class="btn outline" id="alkaStop" type="button">Stop</button><button class="btn outline" id="alkaClear" type="button">Clear chat</button></div><div style="margin-top:12px"><button class="btn outline" id="alkaWhatsApp" type="button">💬 Send booking request to WhatsApp</button><p class="note">WhatsApp opens with a prepared message to Khao Gali. Review it and press Send; Alka does not automatically send or confirm a booking.</p></div>
 <div class="voice-input"><input id="alkaText" type="text" placeholder="Type your question here..." autocomplete="off"><button id="alkaSend" type="button">Send</button></div>
 <div class="voice-suggestions"><button class="voice-chip" data-q="What are your opening timings?">Opening hours</button><button class="voice-chip" data-q="Where are you located?">Location</button><button class="voice-chip" data-q="Do you take table reservations?">Reservation</button><button class="voice-chip" data-q="Tell me about your menu">Menu</button></div>
 <p class="note" id="alkaHelp">Natural Alka voice uses Sarvam AI. Microphone input still requires browser speech recognition and permission.</p>
 </div>
-<aside class="voice-info"><h3>What this demo does</h3><ul><li>Listens to your question through your browser microphone.</li><li>Understands open-ended questions using Sarvam conversational AI.</li><li>Speaks replies using Sarvam neural text-to-speech when deployed on Vercel.</li><li>Supports Hindi/English-style questions.</li></ul><h3 style="margin-top:22px">Important limitations</h3><ul><li>Uses Sarvam conversational AI for open-ended replies; restaurant-specific facts remain limited to verified information in its instructions.</li><li>It does not answer calls to your phone number.</li><li>It is not connected to POS, WhatsApp or real table availability.</li><li>It does not store or confirm customer bookings.</li></ul><div class="voice-warning"><b>Demo information:</b> Timings and address shown in sample replies must be verified before customer use. Alka never confirms a table without staff checking availability.</div></aside>
+<aside class="voice-info"><h3>What this demo does</h3><ul><li>Listens to your question through your browser microphone.</li><li>Understands open-ended questions using Sarvam conversational AI.</li><li>Speaks replies using Sarvam neural text-to-speech when deployed on Vercel.</li><li>Supports Hindi/English-style questions.</li></ul><h3 style="margin-top:22px">Important limitations</h3><ul><li>Uses Sarvam conversational AI for open-ended replies; restaurant-specific facts remain limited to verified information in its instructions.</li><li>It does not answer calls to your phone number.</li><li>WhatsApp handoff opens a prefilled booking request to Khao Gali; the customer must press Send.</li><li>It is not connected to live table availability, POS or a booking database, and it never confirms a booking automatically.</li></ul><div class="voice-warning"><b>Demo information:</b> Timings and address shown in sample replies must be verified before customer use. Alka never confirms a table without staff checking availability.</div></aside>
 </div></div></section>
 
 <section class="section" id="products"><div class="wrap"><div class="section-head"><div class="kicker">Our products</div><h2>One AI partner. Three ways to grow.</h2><p>Practical AI services designed around the everyday needs of restaurants, cafés and food businesses.</p></div>
@@ -211,6 +211,14 @@ document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',(
  }
  function send(value){const q=(value||$('alkaText').value).trim();if(!q||busy)return;add('You',q,'user');$('alkaText').value='';answer(q)}
  $('alkaSend').addEventListener('click',()=>send());$('alkaText').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+ const wa=$('alkaWhatsApp');
+ if(wa)wa.addEventListener('click',()=>{
+  const transcript=history.map(m=>(m.role==='user'?'Customer: ':'Alka: ')+m.content).join('\\n');
+  const message='KHAO GALI — TABLE BOOKING REQUEST\\n\\nPlease review this customer conversation and confirm availability directly with the customer. This is a request, not a confirmed booking.\\n\\n'+(transcript||'Customer would like to make a table booking. Please contact them to collect details.');
+  const url='https://wa.me/919599359599?text='+encodeURIComponent(message);
+  window.open(url,'_blank','noopener,noreferrer');
+ });
+
  document.querySelectorAll('.voice-chip').forEach(b=>b.addEventListener('click',()=>send(b.dataset.q)));
  $('alkaClear').addEventListener('click',()=>{history.length=0;chat.innerHTML='';add('Alka','Namaste! Main Alka, NEXORA AI ki virtual receptionist hoon. Aap mujhse Hindi, English ya Hinglish mein baat kar sakte hain.');if(activeAudio){activeAudio.pause();activeAudio=null;}$('alkaStatus').textContent='● Ready'});
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
