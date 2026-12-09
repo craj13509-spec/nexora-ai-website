@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<meta name="description" content="NEXORA AI helps restaurants and cafes answer customer calls, manage enquiries and create AI-powered promotional content.">
+<title>NEXORA AI | AI Solutions for Restaurants & Cafés</title>
+<style>
+:root{--bg:#080b16;--panel:#101629;--muted:#aab4ca;--text:#f7f8ff;--purple:#8b5cf6;--cyan:#38bdf8;--line:rgba(164,180,220,.17);--green:#45e0bd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 12%,rgba(91,57,180,.2),transparent 35%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(8,11,22,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.04em;font-size:23px}.mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#a855f7,#38bdf8);display:grid;place-items:center;color:#080b16;font-size:25px;font-weight:950;box-shadow:0 0 28px #8b5cf655}.brand small{display:block;font-size:9px;letter-spacing:.2em;color:#aab4ca;font-weight:600;margin-top:-4px}
+.links{display:flex;align-items:center;gap:28px;color:#d8deed;font-size:14px}.links a:hover{color:#bda3ff}.btn{border:0;border-radius:13px;padding:13px 19px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;background:linear-gradient(110deg,#8b5cf6,#4e9cf8);color:white;box-shadow:0 10px 30px #7653ed35;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.btn.outline{background:transparent;border:1px solid #65708d;box-shadow:none}.menu{display:none;background:none;color:white;border:1px solid var(--line);border-radius:10px;padding:9px;font-size:20px}
+.hero{padding:78px 0 56px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:540px;height:540px;border-radius:50%;right:-160px;top:-80px;background:radial-gradient(circle,rgba(70,123,255,.2),transparent 68%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:42px;position:relative;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid #4c76a5;border-radius:30px;color:#a9ddff;background:#14243a;font-size:13px;font-weight:700}.eyebrow i{width:7px;height:7px;border-radius:50%;background:#54e4c3;box-shadow:0 0 12px #54e4c3}
+h1{font-size:clamp(42px,5.3vw,67px);line-height:1.04;letter-spacing:-.045em;margin:22px 0 20px;max-width:660px}h1 span{background:linear-gradient(90deg,#b18aff,#53c6f7);background-clip:text;color:transparent}.lead{font-size:18px;color:#b9c2d6;max-width:580px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin:30px 0}.micro{display:flex;gap:20px;flex-wrap:wrap;color:#c0c9db;font-size:13px}.micro span{display:flex;align-items:center;gap:7px}.tick{color:var(--green);font-weight:900}
+.visual{min-height:440px;position:relative;display:grid;place-items:center}.orb{position:absolute;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6551b9,#1a2445 55%,#0c1123 75%);filter:drop-shadow(0 0 65px #6c55d755);border:1px solid #9c8bff44}.orbit{position:absolute;width:440px;height:210px;border:1px solid #58c9ff77;border-radius:50%;transform:rotate(-25deg)}.host-wrap{position:relative;display:flex;gap:15px;align-items:flex-end}.host{width:190px;height:265px;border-radius:100px 100px 25px 25px;background:linear-gradient(145deg,#313b65,#141b32 65%);border:1px solid #a8b8ef55;box-shadow:0 25px 55px #0008;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}.host:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 20%,#a58aff55,transparent 42%)}.avatar{width:95px;height:95px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f0c9b3,#9c6a79);font-size:48px;box-shadow:0 10px 30px #0006;position:relative}.host.male .avatar{background:linear-gradient(135deg,#c9a58a,#536d92)}.host strong{position:relative;font-size:23px;margin-top:15px}.host small{position:relative;color:#c4cce0}.host-tag{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#10182ddd;border:1px solid #8b79ff88;padding:7px 13px;border-radius:20px;font-size:11px;color:#e8e2ff}
+.float{position:absolute;padding:12px 15px;border-radius:13px;background:#111a2ddd;border:1px solid #6c9edc66;box-shadow:0 12px 35px #0007;font-size:12px;color:#dce8ff}.float b{display:block;color:white;font-size:14px}.float.one{top:52px;left:0}.float.two{right:-8px;bottom:45px}
+.section{padding:75px 0}.section-head{text-align:center;max-width:690px;margin:0 auto 38px}.kicker{color:#9f8bff;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.section h2{font-size:clamp(30px,4vw,43px);line-height:1.12;letter-spacing:-.035em;margin:12px 0}.section-head p{color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{padding:25px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(145deg,#151d32,#0d1324);min-height:245px;transition:.25s}.card:hover{transform:translateY(-5px);border-color:#8d79e9aa;box-shadow:0 20px 45px #0004}.icon{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,#5735a7,#1c6992);display:grid;place-items:center;font-size:25px;margin-bottom:20px}.card h3{font-size:21px;margin:0 0 6px}.sub{color:#9cbbff;font-weight:650;font-size:14px}.card p{color:var(--muted);font-size:14px}.list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;color:#d6ddef;font-size:13px}.list li:before{content:"✓";color:var(--green);font-weight:900;margin-right:9px}
+.hosts{display:grid;grid-template-columns:1fr 1fr;gap:18px}.host-card{display:flex;gap:20px;align-items:center;padding:24px;border:1px solid var(--line);border-radius:20px;background:#10172a}.host-icon{width:100px;height:115px;flex-shrink:0;border-radius:55px 55px 18px 18px;display:grid;place-items:center;font-size:54px;background:linear-gradient(145deg,#7654bd,#263c63)}.host-card h3{margin:0 0 4px;font-size:22px}.host-card p{color:var(--muted);font-size:14px;margin:7px 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step{padding:24px;border:1px solid var(--line);border-radius:18px;background:#0e1527}.num{font-size:13px;color:#a78bfa;font-weight:900;letter-spacing:.15em}.step h3{margin:12px 0 6px}.step p{color:var(--muted);font-size:14px;margin:0}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.price{border:1px solid var(--line);border-radius:20px;background:#11182b;padding:25px}.price.featured{border-color:#8c71fa;box-shadow:0 0 35px #7855df25}.price h3{margin:0}.price .amount{font-size:29px;font-weight:850;margin:15px 0 0}.price .amount small{font-size:12px;color:var(--muted);font-weight:500}.price p{font-size:13px;color:var(--muted)}.note{font-size:12px;color:#929db5;margin-top:18px}
+.cta{padding:45px;border-radius:25px;background:radial-gradient(circle at 90% 20%,#5440a5 0,transparent 40%),linear-gradient(120deg,#182544,#11172b);border:1px solid #8272dc66;display:flex;align-items:center;justify-content:space-between;gap:25px}.cta h2{font-size:32px;margin:0 0 8px}.cta p{margin:0;color:#bdc7db}
+.faq{max-width:800px;margin:auto}.faq details{border-bottom:1px solid var(--line);padding:18px 2px}.faq summary{cursor:pointer;font-weight:700}.faq p{color:var(--muted);font-size:14px}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:30px}.contact-box,.form-box{padding:27px;border:1px solid var(--line);border-radius:20px;background:#10172a}.contact-box p{color:var(--muted);font-size:14px}.form{display:grid;grid-template-columns:1fr 1fr;gap:13px}.form label{display:grid;gap:6px;font-size:12px;color:#c8d2e7}.form input,.form select,.form textarea{width:100%;background:#090f1e;border:1px solid #35415d;border-radius:10px;padding:12px;color:white;font:inherit;outline:none}.form input:focus,.form select:focus,.form textarea:focus{border-color:#9b83ff}.form .wide{grid-column:1/-1}.form textarea{min-height:90px;resize:vertical}.form small{color:#9ba8bf;grid-column:1/-1}
+footer{border-top:1px solid var(--line);padding:28px 0;color:#9ca8c0;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:850px){.links{display:none;position:absolute;top:76px;left:0;right:0;padding:20px;background:#0b1020;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.nav>.btn{display:none}.hero-grid{grid-template-columns:1fr}.visual{min-height:370px}.cards,.pricing{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}.hero{padding:55px 0 25px}.visual{min-height:310px;transform:scale(.85);margin:-20px 0}.host{width:145px;height:220px}.orb{width:280px;height:280px}.orbit{width:340px}.float.one{left:-10px}.float.two{right:-10px}.cards,.pricing,.hosts{grid-template-columns:1fr}.host-card{padding:18px}.host-icon{width:78px;height:92px}.section{padding:55px 0}.cta{padding:27px;display:block}.cta .btn{margin-top:18px}.form{grid-template-columns:1fr}.form .wide{grid-column:auto}.brand{font-size:19px}}
+
+/* NEXORA Voice browser demo */
+.voice-demo{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch}
+.voice-panel,.voice-info{padding:25px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#151d32,#0d1324)}
+.voice-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.voice-avatar{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(135deg,#a855f7,#38bdf8);font-size:27px;font-weight:900;color:#080b16}
+.voice-head h3{margin:0;font-size:21px}.voice-head small{color:var(--muted)}
+.voice-status{margin-left:auto;color:#8ce8c8;font-size:12px}
+.voice-chat{height:220px;overflow:auto;padding:15px;border:1px solid #33415f;border-radius:14px;background:#080e1d;margin:14px 0}
+.voice-line{margin:0 0 12px;font-size:14px;white-space:pre-wrap}.voice-line b{color:#58d5e8}.voice-line.user b{color:#bda5ff}
+.voice-controls,.voice-suggestions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.voice-controls .btn{font-size:13px;padding:11px 15px}.voice-controls .btn:disabled{opacity:.45;cursor:not-allowed}
+.voice-input{display:flex;gap:8px;margin-top:13px}.voice-input input{min-width:0;flex:1;background:#080e1d;border:1px solid #35415d;border-radius:11px;padding:12px;color:white;font:inherit}
+.voice-input button{border:0;border-radius:11px;padding:0 17px;background:linear-gradient(110deg,#8b5cf6,#4e9cf8);color:white;font-weight:750}
+.voice-chip{border:1px solid #46547a;border-radius:99px;background:#1b2944;color:#dce8ff;padding:7px 11px;font-size:12px;cursor:pointer}
+.voice-info p,.voice-info li{color:var(--muted);font-size:14px}.voice-info ul{padding-left:19px}
+.voice-warning{margin-top:16px;padding:13px;border-radius:12px;border:1px solid #76633a;background:#2b2518;color:#f4dfab;font-size:12px}
+@media(max-width:760px){.voice-demo{grid-template-columns:1fr}.voice-panel,.voice-info{padding:18px}.voice-status{font-size:11px}}
+
+
+/* Mobile polish: readable typography, balanced hero and non-overlapping host cards */
+body,body *{font-family:Arial,Helvetica,sans-serif!important}
+@media(max-width:560px){
+  body{overflow-x:hidden}
+  .wrap{width:calc(100% - 32px)}
+  .nav{height:68px;gap:10px}
+  .brand{font-size:18px;letter-spacing:.02em;gap:9px}
+  .brand small{font-size:8px;letter-spacing:.12em}
+  .mark{width:38px;height:38px;flex:0 0 38px}
+  .hero{padding:42px 0 24px}
+  .hero-grid{gap:12px}
+  .eyebrow{font-size:11px;padding:7px 10px}
+  h1{font-size:clamp(34px,9vw,44px);line-height:1.08;letter-spacing:-.035em;margin:18px 0 14px}
+  .lead{font-size:15px;line-height:1.65}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+  .actions .btn{min-height:54px;padding:12px 10px;font-size:13px;text-align:center}
+  .actions .btn:last-child{grid-column:1/-1;justify-self:start;min-width:48%}
+  .micro{gap:12px 16px;font-size:12px}
+  .visual{min-height:350px;transform:none;margin:6px 0 0;overflow:hidden}
+  .orb{width:270px;height:270px}
+  .orbit{width:320px;height:165px}
+  .host-wrap{width:100%;justify-content:center;gap:12px;align-items:flex-end}
+  .host{width:calc((100% - 44px)/2);max-width:155px;min-width:0;height:225px;border-radius:82px 82px 22px 22px}
+  .avatar{width:78px;height:78px;font-size:40px}
+  .host strong{font-size:20px;margin-top:12px}
+  .host small{font-size:11px}
+  .host-tag{font-size:9px;padding:6px 8px;max-width:94%;white-space:normal;text-align:center}
+  .float{font-size:10px;padding:8px 10px;max-width:125px}
+  .float.one{left:0;top:10px}
+  .float.two{right:0;bottom:8px}
+  .section{padding:48px 0}
+  .section-head h2{font-size:29px;line-height:1.15}
+  .section-head p{font-size:14px}
+  .cards,.pricing,.hosts{grid-template-columns:1fr}
+  .card,.host-card{padding:18px}
+  .voice-chat{height:200px}
+}
+@media(min-width:561px) and (max-width:850px){
+  .visual{min-height:390px;transform:none}
+  .host{width:165px;height:245px}
+  .orb{width:310px;height:310px}
+  .orbit{width:390px}
+}
+
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><span class="mark">N</span><span>NEXORA AI<small>AI SOLUTIONS FOR HOSPITALITY</small></span></a>
+<nav class="links" id="navlinks"><a href="#home">Home</a><a href="#products">Products</a><a href="#hosts">AI Hosts</a><a href="#how">How It Works</a><a href="#pricing">Pricing</a><a href="#alka-demo">Try Alka</a><a href="#contact">Contact</a></nav>
+<a class="btn" href="#contact">Book a Demo <span>↗</span></a><button class="menu" aria-label="Open menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+<div><div class="eyebrow"><i></i> AI-powered solutions for restaurants & cafés</div>
+<h1>Your Restaurant Deserves an <span>AI Team.</span></h1>
+<p class="lead">Never miss a customer enquiry. Create engaging restaurant promotions. Meet your AI receptionist and virtual hosts, built to help hospitality businesses work smarter.</p>
+<div class="actions"><a class="btn" href="#contact">Book a Free Demo <b>→</b></a><a class="btn outline" href="#products">Explore Solutions</a><a class="btn outline" href="#alka-demo">🎙 Try Alka</a></div>
+<div class="micro"><span><b class="tick">✓</b> Customer enquiries</span><span><b class="tick">✓</b> AI-powered content</span><span><b class="tick">✓</b> Business automation</span></div>
+</div>
+<div class="visual" aria-label="Illustration of NEXORA AI virtual hosts"><div class="orb"></div><div class="orbit"></div><div class="float one">✦ <b>Always-on assistance</b>Designed for hospitality</div>
+<div class="host-wrap"><div class="host"><div class="avatar">👩🏻</div><strong>Alka</strong><small>AI Host & Creator</small><div class="host-tag">NEXORA VIRTUAL HOST</div></div><div class="host male"><div class="avatar">👨🏻</div><strong>Chandan</strong><small>AI Host & Creator</small><div class="host-tag">NEXORA VIRTUAL HOST</div></div></div><div class="float two">◉ <b>Voice + Creators</b>One AI partner</div></div>
+</div></section>
+
+<section class="section" id="alka-demo"><div class="wrap">
+<div class="section-head"><div class="kicker">NEXORA Voice · Live browser test</div><h2>Talk to Alka.</h2><p>Try a sample restaurant conversation in Hindi, English or Hinglish. Allow microphone access when Chrome asks.</p></div>
+<div class="voice-demo">
+<div class="voice-panel">
+<div class="voice-head"><div class="voice-avatar">A</div><div><h3>Alka</h3><small>Virtual receptionist · Khao Gali demo</small></div><div class="voice-status" id="alkaStatus">● Ready</div></div>
+<div class="voice-chat" id="alkaChat" aria-live="polite"><p class="voice-line"><b>Alka:</b> Namaste! Khao Gali mein aapka swagat hai. Main Alka, virtual receptionist hoon. Aap menu, timing, location ya table request ke baare mein pooch sakte hain.</p></div>
+<div class="voice-controls"><button class="btn" id="alkaMic" type="button">🎙 Start speaking</button><button class="btn outline" id="alkaStop" type="button">Stop</button><button class="btn outline" id="alkaClear" type="button">Clear chat</button></div>
+<div class="voice-input"><input id="alkaText" type="text" placeholder="Type your question here..." autocomplete="off"><button id="alkaSend" type="button">Send</button></div>
+<div class="voice-suggestions"><button class="voice-chip" data-q="What are your opening timings?">Opening hours</button><button class="voice-chip" data-q="Where are you located?">Location</button><button class="voice-chip" data-q="Do you take table reservations?">Reservation</button><button class="voice-chip" data-q="Tell me about your menu">Menu</button></div>
+<p class="note" id="alkaHelp">Voice requires a supported browser and microphone permission. If voice does not work, use the text box.</p>
+</div>
+<aside class="voice-info"><h3>What this demo does</h3><ul><li>Listens to your question through your browser microphone.</li><li>Responds to sample restaurant FAQs.</li><li>Speaks the reply using your browser's voice.</li><li>Supports Hindi/English-style questions.</li></ul><h3 style="margin-top:22px">Important limitations</h3><ul><li>This is a browser prototype, not a full live AI model.</li><li>It does not answer calls to your phone number.</li><li>It is not connected to POS, WhatsApp or real table availability.</li><li>It does not store or confirm customer bookings.</li></ul><div class="voice-warning"><b>Demo information:</b> Timings and address shown in sample replies must be verified before customer use. Alka never confirms a table without staff checking availability.</div></aside>
+</div></div></section>
+
+<section class="section" id="products"><div class="wrap"><div class="section-head"><div class="kicker">Our products</div><h2>One AI partner. Three ways to grow.</h2><p>Practical AI services designed around the everyday needs of restaurants, cafés and food businesses.</p></div>
+<div class="cards">
+<article class="card"><div class="icon">🎧</div><h3>NEXORA Voice</h3><div class="sub">AI Receptionist</div><p>Help your team handle incoming calls and routine customer questions, even during busy service hours.</p><ul class="list"><li>Call answering and enquiry handling</li><li>Menu, timing and location FAQs</li><li>Reservation enquiry capture</li><li>Hindi and English support options</li></ul></article>
+<article class="card"><div class="icon">▶</div><h3>NEXORA Creators</h3><div class="sub">AI Influencers</div><p>Give your restaurant a consistent on-camera presence with virtual hosts Alka and Chandan.</p><ul class="list"><li>Reels and short-form video concepts</li><li>Dish and menu launch promotions</li><li>Offer and campaign creatives</li><li>Brand-led virtual host content</li></ul></article>
+<article class="card"><div class="icon">⚙</div><h3>NEXORA Automate</h3><div class="sub">Business Automation</div><p>Reduce repetitive admin work with connected, carefully configured customer workflows.</p><ul class="list"><li>Enquiry follow-up workflows</li><li>Customer feedback requests</li><li>WhatsApp workflow planning</li><li>Lead and request tracking</li></ul></article>
+</div></div></section>
+<section class="section" id="hosts"><div class="wrap"><div class="section-head"><div class="kicker">Meet the virtual hosts</div><h2>Meet Alka & Chandan</h2><p>Two fictional AI brand characters created to represent the NEXORA experience. They are virtual hosts, not real customer-service employees.</p></div>
+<div class="hosts"><article class="host-card"><div class="host-icon">👩🏻‍💼</div><div><h3>Alka</h3><div class="sub">Female AI Host</div><p>Warm, articulate and welcoming. A virtual face for restaurant stories, dish highlights and customer-friendly content.</p></div></article><article class="host-card"><div class="host-icon">👨🏻‍💼</div><div><h3>Chandan</h3><div class="sub">Male AI Host</div><p>Confident, helpful and professional. A virtual presenter for promotions, brand introductions and food campaigns.</p></div></article></div>
+</div></section>
+<section class="section" id="how"><div class="wrap"><div class="section-head"><div class="kicker">Simple process</div><h2>From first conversation to launch.</h2><p>We start with your restaurant's actual workflow, then configure the right service.</p></div>
+<div class="steps"><article class="step"><div class="num">01 / DISCOVER</div><h3>Understand your outlet</h3><p>We learn your menu, service hours, enquiry patterns and customer communication needs.</p></article><article class="step"><div class="num">02 / CONFIGURE</div><h3>Build your AI setup</h3><p>We configure the selected voice, content or automation workflow and test it with your team.</p></article><article class="step"><div class="num">03 / IMPROVE</div><h3>Launch and refine</h3><p>Review real usage, correct answers and content, and improve the setup as your business grows.</p></article></div>
+</div></section>
+<section class="section" id="pricing"><div class="wrap"><div class="section-head"><div class="kicker">Flexible plans</div><h2>Start with what your restaurant needs.</h2><p>Indicative starting packages. Final pricing depends on call volume, integrations, video quantity and platform costs.</p></div>
+<div class="pricing"><article class="price"><h3>Voice Starter</h3><div class="amount">₹2,999<small> / month*</small></div><p>For outlets looking to streamline basic customer enquiries.</p><ul class="list"><li>AI receptionist setup</li><li>Core menu and outlet FAQs</li><li>Basic call-flow configuration</li><li>Monthly review</li></ul></article>
+<article class="price featured"><div class="kicker">Popular combination</div><h3>Restaurant Growth</h3><div class="amount">₹7,999<small> / month*</small></div><p>Voice support plus a steady stream of AI-led promotions.</p><ul class="list"><li>Voice Starter features</li><li>Up to 4 AI short videos*</li><li>Virtual host content</li><li>Campaign planning</li></ul></article>
+<article class="price"><h3>AI Partner</h3><div class="amount">₹12,999<small> / month*</small></div><p>For restaurants ready for a broader AI-supported workflow.</p><ul class="list"><li>Enhanced voice workflow</li><li>Up to 8 AI short videos*</li><li>Automation workflow planning</li><li>Priority review and support</li></ul></article></div><p class="note">*Illustrative launch pricing only, not a binding offer. Usage limits, taxes, telephony, third-party subscriptions and final deliverables must be confirmed in a written proposal. No live service is activated by this demo website.</p>
+</div></section>
+<section class="section"><div class="wrap"><div class="cta"><div><h2>Let's build your restaurant's AI team.</h2><p>Tell us what slows your team down. We'll help map a practical first step.</p></div><a class="btn" href="#contact">Talk to NEXORA AI →</a></div></div></section>
+<section class="section" id="contact"><div class="wrap"><div class="section-head"><div class="kicker">Get in touch</div><h2>Book your introductory demo.</h2><p>Share a few details and prepare a demo request for the NEXORA AI team.</p></div>
+<div class="contact-grid"><div class="contact-box"><h3>Let's talk hospitality AI.</h3><p>We are shaping practical AI services for restaurants, cafés and food businesses, starting with customer calls, virtual-host content and repeatable workflows.</p><p><b>Service focus</b><br>Restaurants · Cafés · Food brands · Hospitality teams</p><p><b>Languages</b><br>Hindi · English · Hinglish (subject to selected service configuration)</p><p class="note">NEXORA AI is a proposed brand. Contact details and service integrations will be added before public launch.</p></div>
+<div class="form-box"><form class="form" id="demoForm"><label>Your name<input required name="name" placeholder="Enter your name"></label><label>Restaurant / business<input required name="business" placeholder="Business name"></label><label>Phone number<input required name="phone" type="tel" pattern="[0-9+() -]{8,18}" placeholder="+91"></label><label>City<input name="city" placeholder="e.g. Gurugram"></label><label class="wide">Interested in<select name="interest"><option>AI Receptionist — NEXORA Voice</option><option>AI Influencers — NEXORA Creators</option><option>Business Automation — NEXORA Automate</option><option>All NEXORA AI services</option></select></label><label class="wide">What would you like help with?<textarea name="message" placeholder="Tell us about your restaurant's needs..."></textarea></label><button class="btn wide" type="submit">Prepare Demo Request →</button><small id="formStatus">This preview does not send or store your information. It prepares a message you can copy and share with the NEXORA team once official contact details are added.</small></form></div></div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><div><b>NEXORA AI</b> · AI Solutions for the Hospitality Industry</div><div>© <span id="year"></span> NEXORA AI. Brand concept preview.</div></div></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('demoForm').addEventListener('submit',function(e){e.preventDefault();const f=new FormData(this);const lines=['NEXORA AI — Demo Request','Name: '+f.get('name'),'Business: '+f.get('business'),'Phone: '+f.get('phone'),'City: '+(f.get('city')||'Not provided'),'Interested in: '+f.get('interest'),'Message: '+(f.get('message')||'Not provided')].join('\\n');const status=document.getElementById('formStatus');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lines).then(()=>{status.textContent='Demo request copied. You can now paste it into WhatsApp or email after official contact details are shared.'}).catch(()=>{status.textContent=lines})}else{status.textContent=lines}});
+document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
+
+// Alka browser voice demo. Speech recognition works on supported HTTPS origins.
+(function(){
+ const $=id=>document.getElementById(id), chat=$('alkaChat');
+ if(!chat)return;
+ function add(who,msg,cls=''){const p=document.createElement('p');p.className='voice-line '+cls;const b=document.createElement('b');b.textContent=who+': ';p.append(b,document.createTextNode(msg));chat.append(p);chat.scrollTop=chat.scrollHeight}
+ function speak(msg){if(!('speechSynthesis' in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(msg);u.lang=/[\u0900-\u097F]/.test(msg)?'hi-IN':'en-IN';u.rate=.96;window.speechSynthesis.speak(u)}
+ function answer(q){
+  const s=q.toLowerCase();let a;
+  if(/timing|time|open|close|kab|समय|कितने बजे/.test(s))a='Khao Gali ka sample timing 6 PM se 12 midnight hai. Aane se pehle restaurant se timing confirm kar lijiye.';
+  else if(/where|location|address|कहाँ|पता|sector|gurugram/.test(s))a='Khao Gali, Shop G-24, Adani Miracle Mile, Sector 60, Gurugram mein hai.';
+  else if(/reserv|table|booking|seat|बुक|टेबल/.test(s))a='Main aapki table request note karne mein madad kar sakti hoon, lekin booking confirm nahi kar sakti. Apna naam, date, time aur guests ki sankhya batayein. Staff availability verify karega.';
+  else if(/menu|food|dish|veg|non.?veg|खाना/.test(s))a='Khao Gali mein veg aur non-veg options hain. Mere paas verified live menu aur prices nahi hain, isliye exact dish ya price ke liye staff se confirm karein.';
+  else if(/hello|hi|namaste|नमस्ते/.test(s))a='Namaste! Khao Gali mein aapka swagat hai. Main Alka hoon. Aap kis baare mein jaanna chahenge?';
+  else if(/human|staff|person|manager|complaint|शिकायत|बात करनी/.test(s))a='Bilkul. Is browser demo mein main call transfer nahi kar sakti. Kripya restaurant staff ya manager se seedha baat karein.';
+  else a='Maaf kijiye, mujhe is sawal ka verified jawab nahi mila. Main galat information nahi dena chahti. Kripya restaurant staff se confirm karein.';
+  add('Alka',a);speak(a);
+ }
+ function send(value){const q=(value||$('alkaText').value).trim();if(!q)return;add('You',q,'user');$('alkaText').value='';answer(q)}
+ $('alkaSend').addEventListener('click',()=>send());$('alkaText').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+ document.querySelectorAll('.voice-chip').forEach(b=>b.addEventListener('click',()=>send(b.dataset.q)));
+ $('alkaClear').addEventListener('click',()=>{chat.innerHTML='';add('Alka','Namaste! Khao Gali mein aapka swagat hai. Main Alka, virtual receptionist hoon. Aap menu, timing, location ya table request ke baare mein pooch sakte hain.')});
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+ if(SR){rec=new SR();rec.lang='hi-IN';rec.continuous=false;rec.interimResults=false;
+  rec.onstart=()=>{$('alkaStatus').textContent='● Listening…';$('alkaMic').textContent='Listening…'};
+  rec.onend=()=>{$('alkaStatus').textContent='● Ready';$('alkaMic').textContent='🎙 Start speaking'};
+  rec.onerror=e=>{$('alkaStatus').textContent='● '+(e.error==='not-allowed'?'Mic blocked':'Try again');$('alkaMic').textContent='🎙 Start speaking';$('alkaHelp').textContent='Microphone permission allow karein. Chrome site settings mein Microphone ko Allow karein.'};
+  rec.onresult=e=>send(e.results[0][0].transcript);
+  $('alkaMic').addEventListener('click',()=>{try{rec.start()}catch(e){$('alkaStatus').textContent='● Please try again'}});
+ }else{$('alkaMic').disabled=true;$('alkaMic').textContent='Voice not supported';$('alkaHelp').textContent='Is browser mein speech recognition available nahi hai. Text box se Alka ko test karein.'}
+ $('alkaStop').addEventListener('click',()=>{if(rec)rec.stop();if('speechSynthesis'in window)window.speechSynthesis.cancel();$('alkaStatus').textContent='● Ready'});
+})();
+
+</script>
+</body></html>
