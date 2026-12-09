@@ -1,6 +1,7 @@
-NEXORA AI WEBSITE PREVIEW
-1. Extract this ZIP.
-2. Open index.html in Chrome to preview the responsive website.
-3. To publish, upload index.html to a static hosting provider (for example GitHub Pages, Netlify, or your own hosting).
-4. Before public launch, replace the demo-request preview with a real form backend/CRM, add verified phone/email, confirm pricing and service scope, and verify the company name/trademark/domain.
-This is a front-end website prototype. It does not yet connect to live AI calling, WhatsApp, booking, payment, or lead-storage services.
+NEXORA AI — FINAL WEBSITE REPLACEMENT
+Upload BOTH files together to the ROOT of your existing GitHub repository, replacing the old index.html:
+- index.html
+- alka-chandan-hosts.png
+
+GitHub Pages is already configured for main / (root), so after committing these files the existing public URL should update automatically.
+This is a polished front-end website prototype. The demo form copies a message locally; it does not transmit/store leads. Live AI calls, WhatsApp, booking integrations, official company details and verified commercial pricing still need to be connected/confirmed.
