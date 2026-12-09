@@ -12,6 +12,21 @@ export default async function handler(req, res) {
     if (typeof text !== 'string' || !text.trim() || text.length > 2500) {
       return res.status(400).json({ error: 'Text must contain 1–2500 characters.' });
     }
+
+    // Clean formatting that can make neural speech pause unnaturally.
+    const spokenText = text
+      .replace(/```[\s\S]*?```/g, ' ')
+      .replace(/^\s*(?:[-*•]|\d+[.)])\s*/gm, '')
+      .replace(/[*_`#]/g, '')
+      .replace(/[₹]/g, ' rupees ')
+      .replace(/\s*([:;])\s*/g, '$1 ')
+      .replace(/[ \t]+/g, ' ')
+      .replace(/\n{2,}/g, '. ')
+      .replace(/\n/g, '. ')
+      .replace(/\s+([,.!?।])/g, '$1')
+      .replace(/([,.!?।]){2,}/g, '$1')
+      .trim();
+
     const lang = ['hi-IN', 'en-IN'].includes(language_code) ? language_code : 'hi-IN';
     const response = await fetch('https://api.sarvam.ai/text-to-speech', {
       method: 'POST',
@@ -20,12 +35,12 @@ export default async function handler(req, res) {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        text: text.trim(),
+        text: spokenText,
         model: 'bulbul:v4-flash',
         speaker: 'kavya_hi_conversational',
         language_code: lang,
-        pace: 0.96,
-        temperature: 0.65,
+        pace: 0.90,
+        temperature: 0.35,
         output_audio_codec: 'mp3'
       })
     });
