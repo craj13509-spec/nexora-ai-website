@@ -142,9 +142,9 @@ body,body *{font-family:Arial,Helvetica,sans-serif!important}
 <div class="voice-controls"><button class="btn" id="alkaMic" type="button">🎙 Start speaking</button><button class="btn outline" id="alkaStop" type="button">Stop</button><button class="btn outline" id="alkaClear" type="button">Clear chat</button></div>
 <div class="voice-input"><input id="alkaText" type="text" placeholder="Type your question here..." autocomplete="off"><button id="alkaSend" type="button">Send</button></div>
 <div class="voice-suggestions"><button class="voice-chip" data-q="What are your opening timings?">Opening hours</button><button class="voice-chip" data-q="Where are you located?">Location</button><button class="voice-chip" data-q="Do you take table reservations?">Reservation</button><button class="voice-chip" data-q="Tell me about your menu">Menu</button></div>
-<p class="note" id="alkaHelp">Voice requires a supported browser and microphone permission. If voice does not work, use the text box.</p>
+<p class="note" id="alkaHelp">Natural Alka voice uses Sarvam AI. Microphone input still requires browser speech recognition and permission.</p>
 </div>
-<aside class="voice-info"><h3>What this demo does</h3><ul><li>Listens to your question through your browser microphone.</li><li>Responds to sample restaurant FAQs.</li><li>Speaks the reply using your browser's voice.</li><li>Supports Hindi/English-style questions.</li></ul><h3 style="margin-top:22px">Important limitations</h3><ul><li>This is a browser prototype, not a full live AI model.</li><li>It does not answer calls to your phone number.</li><li>It is not connected to POS, WhatsApp or real table availability.</li><li>It does not store or confirm customer bookings.</li></ul><div class="voice-warning"><b>Demo information:</b> Timings and address shown in sample replies must be verified before customer use. Alka never confirms a table without staff checking availability.</div></aside>
+<aside class="voice-info"><h3>What this demo does</h3><ul><li>Listens to your question through your browser microphone.</li><li>Responds to sample restaurant FAQs.</li><li>Speaks replies using Sarvam neural text-to-speech when deployed on Vercel.</li><li>Supports Hindi/English-style questions.</li></ul><h3 style="margin-top:22px">Important limitations</h3><ul><li>Answers are still sample FAQ rules, not a full live AI model.</li><li>It does not answer calls to your phone number.</li><li>It is not connected to POS, WhatsApp or real table availability.</li><li>It does not store or confirm customer bookings.</li></ul><div class="voice-warning"><b>Demo information:</b> Timings and address shown in sample replies must be verified before customer use. Alka never confirms a table without staff checking availability.</div></aside>
 </div></div></section>
 
 <section class="section" id="products"><div class="wrap"><div class="section-head"><div class="kicker">Our products</div><h2>One AI partner. Three ways to grow.</h2><p>Practical AI services designed around the everyday needs of restaurants, cafés and food businesses.</p></div>
@@ -181,7 +181,20 @@ document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',(
  const $=id=>document.getElementById(id), chat=$('alkaChat');
  if(!chat)return;
  function add(who,msg,cls=''){const p=document.createElement('p');p.className='voice-line '+cls;const b=document.createElement('b');b.textContent=who+': ';p.append(b,document.createTextNode(msg));chat.append(p);chat.scrollTop=chat.scrollHeight}
- function speak(msg){if(!('speechSynthesis' in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(msg);u.lang=/[\u0900-\u097F]/.test(msg)?'hi-IN':'en-IN';u.rate=.96;window.speechSynthesis.speak(u)}
+ let activeAudio=null;
+ async function speak(msg){
+  try{
+   if(activeAudio){activeAudio.pause();activeAudio=null;}
+   $('alkaStatus').textContent='● Alka is speaking…';
+   const language_code=/[\u0900-\u097F]/.test(msg)?'hi-IN':'en-IN';
+   const response=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:msg,language_code})});
+   if(!response.ok){let detail='Voice service error';try{const j=await response.json();detail=j.error||detail}catch(e){}throw new Error(detail)}
+   const blob=await response.blob();const url=URL.createObjectURL(blob);activeAudio=new Audio(url);
+   activeAudio.onended=()=>{URL.revokeObjectURL(url);activeAudio=null;$('alkaStatus').textContent='● Ready'};
+   activeAudio.onerror=()=>{$('alkaStatus').textContent='● Audio playback error'};
+   await activeAudio.play();
+  }catch(err){$('alkaStatus').textContent='● Voice unavailable';$('alkaHelp').textContent=err.message+' — Check Vercel deployment and SARVAM_API_KEY environment variable.';}
+ }
  function answer(q){
   const s=q.toLowerCase();let a;
   if(/timing|time|open|close|kab|समय|कितने बजे/.test(s))a='Khao Gali ka sample timing 6 PM se 12 midnight hai. Aane se pehle restaurant se timing confirm kar lijiye.';
@@ -205,7 +218,7 @@ document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',(
   rec.onresult=e=>send(e.results[0][0].transcript);
   $('alkaMic').addEventListener('click',()=>{try{rec.start()}catch(e){$('alkaStatus').textContent='● Please try again'}});
  }else{$('alkaMic').disabled=true;$('alkaMic').textContent='Voice not supported';$('alkaHelp').textContent='Is browser mein speech recognition available nahi hai. Text box se Alka ko test karein.'}
- $('alkaStop').addEventListener('click',()=>{if(rec)rec.stop();if('speechSynthesis'in window)window.speechSynthesis.cancel();$('alkaStatus').textContent='● Ready'});
+ $('alkaStop').addEventListener('click',()=>{if(rec)rec.stop();if(activeAudio){activeAudio.pause();activeAudio=null;}if('speechSynthesis'in window)window.speechSynthesis.cancel();$('alkaStatus').textContent='● Ready'});
 })();
 
 </script>
